@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">Your directory</p>
+      <h1><%= title %></h1>
+      <p class="page-intro">Here are the contacts matching your search.</p>
+    </header>
+
+    <% if (users.length > 0) { %>
+      <ul class="user-list">
+        <% users.forEach(user => { %>
+          <li class="user-card">
+            <h2>User ID: <%= user.id %></h2>
+            <div class="user-details">
+              <p><strong>Name</strong><span><%= user.firstName %> <%= user.lastName %></span></p>
+              <p><strong>Email</strong><span><%= user.email %></span></p>
+              <p><strong>Age</strong><span><%= user.age ?? 'Not provided' %></span></p>
+              <p><strong>Bio</strong><span><%= user.bio || 'Not provided' %></span></p>
+            </div>
+            <div class="user-actions">
+              <a class="button button-secondary" href="/<%= user.id %>/update">Update</a>
+              <form class="delete-form" action="/<%= user.id %>/delete" method="POST">
+                <button class="button button-danger" type="submit" onclick="return confirm('Are you sure you want to delete this user?');">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p class="empty-state">No users found.</p>
+    <% } %>
+
+    <a class="text-link" href="/">Back to home</a>
+  </main>
+</body>
+</html>
